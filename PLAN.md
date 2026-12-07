@@ -405,3 +405,12 @@ Local bundle also passed independent clone/restore. Permanent task-start Git,
 branch,commit,engineering/accepted distinction and safe-push rules are inAGENTS.
 All new features remain paused;M9 not started. M5/M6deferred,M7/M8/custom-width
 pending;originalM2A-M4user-reported hardware acceptance retained.
+
+## NetCalc 1.0 independent branch — December 7, 2026
+
+The user's new standalone networking program request authorizes this branch only.
+Keep ECEN21, shared sources and historical releases intact. Build one independent
+fx-CG50 add-in with IPv4 prefix matching/calculation, Dijkstra and Distance Vector
+in both directions. Check inverse witnesses by forward replay, distinguish
+non-unique graphs, exercise the production UI and deliver a Chinese guide.
+Engineering in progress, user acceptance pending. No M9 or subsequent work approved.

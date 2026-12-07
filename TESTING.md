@@ -816,3 +816,12 @@ Local bundle also passed independent clone/restore. Permanent task-start Git,
 branch,commit,engineering/accepted distinction and safe-push rules are inAGENTS.
 All new features remain paused;M9 not started. M5/M6deferred,M7/M8/custom-width
 pending;originalM2A-M4user-reported hardware acceptance retained.
+
+## NetCalc portable checks — December 7, 2026
+
+From apps/netcalc, compile net.c and tests/check.c with cc -std=c11 -Wall -Wextra
+-Werror -fsanitize=address,undefined and run the executable. Passed IPv4 and
+invalid inputs, 4096 four-node graphs (absent or cost 1..3 per link), 1000 seeded
+graphs and a maximum chain. Compared all sources with Floyd-Warshall, checked
+final hops and replayed tree, improvement trace and minimal metric inverses.
+Host only at this point.

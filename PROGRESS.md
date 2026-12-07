@@ -337,3 +337,8 @@ Local bundle also passed independent clone/restore. Permanent task-start Git,
 branch,commit,engineering/accepted distinction and safe-push rules are inAGENTS.
 All new features remain paused;M9 not started. M5/M6deferred,M7/M8/custom-width
 pending;originalM2A-M4user-reported hardware acceptance retained.
+
+## NetCalc standalone branch — December 7, 2026
+
+Portable IPv4, shortest path, vector and inverse solvers added separately.
+Host comparisons passed. Next actions are calculator UI, packaging and replay.
