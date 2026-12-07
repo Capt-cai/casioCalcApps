@@ -27,4 +27,7 @@ const char *metric_graph(const Graph *table, Graph *g);
 // INF means no change. A successful prefix also identifies the next vertex.
 const char *trace_graph(int n, int src, int changes[N][N], int rows,
                         Graph *g, int *next, int dist[N]);
+// Stable via[k][v] at one router. An all-INF column means no such neighbor.
+// The source destination is omitted. Other cells include the first link cost.
+const char *via_graph(int n, int src, int costs[N][N], Graph *g);
 #endif

@@ -414,3 +414,10 @@ fx-CG50 add-in with IPv4 prefix matching/calculation, Dijkstra and Distance Vect
 in both directions. Check inverse witnesses by forward replay, distinguish
 non-unique graphs, exercise the production UI and deliver a Chinese guide.
 Engineering in progress, user acceptance pending. No M9 or subsequent work approved.
+
+## NetCalc 1.0 engineering handoff — December 7, 2026
+
+[Standalone contract](apps/netcalc/README.md) and [acceptance guide](docs/NETCALC-USER-ACCEPTANCE.zh-CN.md).
+IPv4, both graph-to-table solvers and five reverse input formats passed the
+bounded engineering checks in TESTING.md. Engineering complete. User and
+physical acceptance pending. Next scope unapproved. ECEN21 status unchanged.

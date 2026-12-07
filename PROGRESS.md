@@ -342,3 +342,13 @@ pending;originalM2A-M4user-reported hardware acceptance retained.
 
 Portable IPv4, shortest path, vector and inverse solvers added separately.
 Host comparisons passed. Next actions are calculator UI, packaging and replay.
+
+## NetCalc 1.0 engineering checkpoint — December 7, 2026
+
+Branch codex/netcalc-routing, recovery ref engineering/netcalc-v1. Recover the
+single user binary from releases/engineering/NetCalc-1.0/NetCalc.g3a and verify
+the adjacent SHA256SUMS from the repository root. The standalone recovery entry
+is separate from the immutable P0 archive set. Source, build and replay details
+are in apps/netcalc/README.md. Engineering checks passed, user acceptance pending.
+Next action is the Chinese walkthrough and any acceptance fixes. No next stage
+approved. No physical operation, main promotion or ECEN21 change.

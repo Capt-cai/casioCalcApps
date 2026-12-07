@@ -825,3 +825,30 @@ invalid inputs, 4096 four-node graphs (absent or cost 1..3 per link), 1000 seede
 graphs and a maximum chain. Compared all sources with Floyd-Warshall, checked
 final hops and replayed tree, improvement trace and minimal metric inverses.
 Host only at this point.
+
+## NetCalc 1.0 engineering verification — December 7, 2026
+
+Reproduce with [these commands](apps/netcalc/README.md). The final sanitized host
+suite passed IPv4, invalid tables and 5,097 graphs, now including single-router
+stable via inversion and forward comparisons for every source. Exhaustive only
+for the four-node 0/1/2/3 link alphabet (0 denotes absence). The large suite ran
+on the host. Target execution used the actual production UI.
+
+Fresh isolated ARM64 Docker build with pinned fxSDK, GCC 14.1 and gint 2.11
+passed with warnings treated as errors. All 12 fxgxa checks passed. Static ELF
+text/data/BSS 71684/784/6000 bytes. These are not peak hardware measurements.
+The 101148-byte NetCalc.g3a SHA-256 is
+`cca35edea63fb615a31b01424e6dfaf387bc280c3c97f56a594f51fb92cd99b7`.
+Build inputs matched the isolated source copy. All ten entries in the released
+SHA256SUMS verified, including tests and binary. Existing recovery verification
+also passed all ten historical archives and M8 hashes.
+
+Ran six headless production scripts using emuCasioCalc revision
+63e325708e9eea53eb4769b9c057082614ebd919 and Python 3.11/Pillow. Reviewed 42
+screens, then reran the delivery copy and matched every RGB digest. Covered
+default/missing/host routes, /0 /31 /32 and invalid /33, covering prefix,
+Dijkstra steps/history/path, DV rounds/via/paging, all five inverse forms,
+contradictory input, replay and exit. Each run reported add-in exit and the
+known one-unused-key diagnostic at exit. No claim of every trailing script
+event being consumed. No physical installation, timing, memory or OS exit
+verification. No unrelated ECEN21 product regression suite was rerun.

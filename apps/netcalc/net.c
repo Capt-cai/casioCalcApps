@@ -194,3 +194,55 @@ const char *trace_graph(int n, int src, int changes[N][N], int rows,
     }
     return NULL;
 }
+
+static bool fits_columns(const Graph *g, int src, int costs[N][N])
+{
+    Step t[N];
+    for (int k=0;k<g->n;k++) if (g->w[src][k]<INF && k!=src) {
+        int last=dijkstra(g,k,t)-1;
+        for (int v=0;v<g->n;v++) if (v!=src) {
+            int x=g->w[src][k]+t[last].dist[v];
+            if ((x>=INF ? INF : x)!=costs[k][v]) return false;
+        }
+    }
+    return true;
+}
+
+const char *via_graph(int n, int src, int costs[N][N], Graph *g)
+{
+    empty(g,n);
+    // Via k to k is exactly the local link. Differences within a column
+    // cancel that link and lower-bound every other edge by triangle inequality.
+    for (int k=0;k<n;k++) if (k!=src) {
+        int w=costs[k][k];
+        if (w==INF) {
+            for (int v=0;v<n;v++) if (v!=src && costs[k][v]!=INF)
+                return "Missing via cost to neighbor itself";
+        } else {
+            if (w<1 || w>MAX_LINK) return "Invalid direct cost to neighbor";
+            link_cost(g,src,k,w);
+        }
+    }
+    // Use every admissible edge at its lower bound. If any witness exists,
+    // all its shortest paths remain available and none can become shorter
+    // than the prescribed columns (each difference telescopes along a path).
+    for (int a=0;a<n;a++) for (int b=a+1;b<n;b++) if (a!=src && b!=src) {
+        int lower=1;
+        for (int k=0;k<n;k++) if (k!=src && costs[k][k]!=INF) {
+            int x=costs[k][a],y=costs[k][b];
+            if ((x==INF)!=(y==INF)) { lower=INF; break; }
+            int diff=x>y ? x-y : y-x;
+            if (diff>lower) lower=diff;
+        }
+        if (lower<=MAX_LINK) link_cost(g,a,b,lower);
+    }
+    if (!fits_columns(g,src,costs)) return "Inconsistent stable via costs";
+    // Strip speculative edges whenever all supplied columns still replay.
+    for (int a=0;a<n;a++) for (int b=a+1;b<n;b++)
+        if (a!=src && b!=src && g->w[a][b]!=INF) {
+            int w=g->w[a][b];
+            link_cost(g,a,b,INF);
+            if (!fits_columns(g,src,costs)) link_cost(g,a,b,w);
+        }
+    return NULL;
+}

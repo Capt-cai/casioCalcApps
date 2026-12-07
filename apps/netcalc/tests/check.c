@@ -41,6 +41,12 @@ static void invalid(void)
     m.w[0][2]=4;
     assert(metric_graph(&m,&g));
     int d[N]={0,2,3},p[N]={-1,2,1},next,changes[N][N]={{INF,1,2},{INF,INF,2}};
+    int columns[N][N]={{0},{INF,2,3},{INF,INF,INF}};
+    assert(!via_graph(3,0,columns,&g) && g.w[1][2]==1);
+    columns[1][2]=1;
+    assert(via_graph(3,0,columns,&g));
+    columns[1][1]=INF;
+    assert(via_graph(3,0,columns,&g));
     assert(tree(3,0,d,p,&g));
     assert(trace_graph(3,0,changes,2,&g,&next,d));
 }
@@ -59,6 +65,14 @@ static void check(Graph g)
         int len=dijkstra(&g,s,t),changes[N][N],next,d[N];
         int end=dijkstra(&h,s,replay)-1;
         Graph inferred;
+        int columns[N][N];
+        for (int k=0;k<n;k++) for (int v=0;v<n;v++)
+            columns[k][v]=via(&g,&r[last],s,k,v);
+        assert(!via_graph(n,s,columns,&inferred));
+        Round replay_dv[N];
+        int stable=vectors(&inferred,replay_dv)-1;
+        for (int k=0;k<n;k++) for (int v=0;v<n;v++)
+            assert(via(&inferred,&replay_dv[stable],s,k,v)==columns[k][v]);
         assert(!tree(n,s,t[len-1].dist,t[len-1].prev,&inferred));
         assert(dijkstra(&inferred,s,replay)==len);
         for (int v=0;v<n;v++) {

@@ -105,3 +105,11 @@ hasADMIN on the personal fork. A fresh independent GitHub clone recovered every
 141M8input,all10archives and the exact user binary. Documentation follow-up
 commits do not alter the immutable code checkpoint. No accepted/stable M8 release
 was created. Current details:tools/versioning/P0-REPORT.json.
+
+## Standalone recovery index
+
+NetCalc 1.0 is a separately authorized branch off the P0 baseline. Recover
+`engineering/netcalc-v1` on `codex/netcalc-routing`. The [manifest](../releases/engineering/NetCalc-1.0/SHA256SUMS)
+covers the standalone build inputs, tests and single installable add-in. See
+[reproduction](../apps/netcalc/README.md) and [user checks](NETCALC-USER-ACCEPTANCE.zh-CN.md).
+Engineering checkpoint only. The historical archive index and main stay intact.
