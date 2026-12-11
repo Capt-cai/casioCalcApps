@@ -405,3 +405,16 @@ Local bundle also passed independent clone/restore. Permanent task-start Git,
 branch,commit,engineering/accepted distinction and safe-push rules are inAGENTS.
 All new features remain paused;M9 not started. M5/M6deferred,M7/M8/custom-width
 pending;originalM2A-M4user-reported hardware acceptance retained.
+
+## FlipIn v1.0 — standalone flip-flop input solver
+
+The user approved the design and explicitly authorized this single-purpose add-in
+on December 10, 2026. Plan and delivery cover one binary transition on D, T, JK,
+active-high SR, or active-low SR. Acceptance gates are all 20 transitions,
+sound and complete input choices (including each expansion of X), three-screen
+calculator navigation, a fresh checked fx-CG50 package, and a separate hardware
+handoff. The existing ECEN21 launcher and product milestones are outside this
+authorization.
+
+Engineering verification passed. Physical user acceptance is pending. No successor
+is approved. See the [FlipIn user acceptance guide](docs/FLIPIN-USER-ACCEPTANCE.zh-CN.md).

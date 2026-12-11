@@ -1,0 +1,8 @@
+4b42024daef2a742cf018704ee4a95ceb7e824025b0443be82e5dc416a062e3a  apps/flip-input/CMakeLists.txt
+a59124dce748a9d8b19087f4cbb3526e12c1327916aa48af14bbd07ec54f3478  apps/flip-input/icons.py
+de6db71a148799354914d58be8204927f0ae8188b4a3e4b87c43a6ecdf5f5da2  apps/flip-input/src/main.c
+b05da99a0870a1fd5966d13963344264bf2933a1a9f0a7839f97167f0402c27b  apps/flip-input/src/solver.c
+4f3fddd53897a8c5add5e0048d104a0575836e233f5586344948edf4bf4f00d0  apps/flip-input/src/solver.h
+09d5c40219e0f169b46cb5fcaa9d2adf4d8ac291bbe284aa7e581d2c69737f07  apps/ecen21/src/flipflop.c
+1e052005cf1335a790756fe423a06fbe63e6db67898fbd085a49a699e54ebc77  apps/ecen21/src/flipflop.h
+5e7f11aaa9cc4c1669cf2e36db6cc094c17b2fce2f4ef72bf6e8232b9629a3b7  apps/flip-input/build.sh

@@ -816,3 +816,40 @@ Local bundle also passed independent clone/restore. Permanent task-start Git,
 branch,commit,engineering/accepted distinction and safe-push rules are inAGENTS.
 All new features remain paused;M9 not started. M5/M6deferred,M7/M8/custom-width
 pending;originalM2A-M4user-reported hardware acceptance retained.
+
+## FlipIn v1.0 standalone verification
+
+Run from the repository root. The emulator test needs the Phase 1 emulator
+(revision `63e325708e9eea53eb4769b9c057082614ebd919`) and Python with Pillow.
+
+```sh
+clang -std=c11 -g -Wall -Wextra -Werror -fsanitize=address,undefined \
+  -Iapps/flip-input/src -Iapps/ecen21/src apps/flip-input/tests/check.c \
+  apps/flip-input/src/solver.c apps/ecen21/src/flipflop.c -o /tmp/flipin-check
+/tmp/flipin-check
+bash apps/flip-input/build.sh
+python3 apps/flip-input/tests/ui.py /path/to/emucasiocalc \
+  releases/engineering/FlipIn-v1/FlipIn.g3a
+shasum -a 256 -c releases/engineering/FlipIn-v1/sources.sha256
+(cd releases/engineering/FlipIn-v1 && shasum -a 256 -c SHA256SUMS)
+```
+
+Host ASan/UBSan verification of all 20 requested transitions and 64 input
+assignments passed. The independent forward oracle compared every binary
+assignment with the solver's displayed input cube, including forbidden SR
+assignments and every choice represented by X. Invalid argument checks passed.
+
+The pinned Linux ARM64 fxSDK build compiled and linked without warnings. All 12
+G3A header/package checks passed. The production emulator replay produced 35
+screenshots, including 20 distinct result screens and seven navigation equality
+checks. The two menu layouts and all answer values were reviewed against the
+expected transitions. The emulator returned normally and logged its known
+one-key-unused message when the app exited before releasing the final EXIT.
+The two preceding back operations are separately checked in screenshots.
+
+The add-in has 26,472 bytes text, 464 bytes data and 1,056 bytes BSS in the
+linked ELF. These are static sizes; physical timing and memory are unmeasured.
+USB installation and calculator hardware execution await user verification.
+Build logs, emulator screenshots, and generated artifacts are under
+`.phase1/flip-input/`; the user artifact and manifests are mirrored under
+`releases/engineering/FlipIn-v1/`.

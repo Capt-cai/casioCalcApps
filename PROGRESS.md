@@ -337,3 +337,18 @@ Local bundle also passed independent clone/restore. Permanent task-start Git,
 branch,commit,engineering/accepted distinction and safe-push rules are inAGENTS.
 All new features remain paused;M9 not started. M5/M6deferred,M7/M8/custom-width
 pending;originalM2A-M4user-reported hardware acceptance retained.
+
+## FlipIn v1.0 — standalone engineering delivery
+
+`codex/flip-input-solver` delivers a separate `FlipIn.g3a` for fx-CG50. It reuses
+the ECEN21 excitation core and inverts the actual SR pin levels for the low-active
+variant. Both menus accept number shortcuts and arrows with EXE. The result shows
+one transition and its allowed input levels.
+
+Engineering verification passed (20 transitions, 64 input assignments,
+35 production emulator screenshots, 12 G3A package checks). The 55,624-byte
+[engineering artifact](releases/engineering/FlipIn-v1/FlipIn.g3a) has SHA-256
+`4a0e9f1af9b4a0a0d1be6ed7498fcf4194ac2c68352ea524c73ce1446f6051e9`.
+Its build-input and artifact checksums are stored beside it. User hardware
+acceptance is pending. Next action is testing on an fx-CG50 using the
+[Chinese acceptance guide](docs/FLIPIN-USER-ACCEPTANCE.zh-CN.md).
