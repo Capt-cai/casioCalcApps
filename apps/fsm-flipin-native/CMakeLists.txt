@@ -27,4 +27,4 @@ add_custom_command(OUTPUT "${ICON}" "${SELECTED}"
 add_custom_target(FlipFSMIcons DEPENDS "${ICON}" "${SELECTED}")
 add_dependencies(FlipFSM FlipFSMIcons)
 generate_g3a(TARGET FlipFSM OUTPUT "FlipFSM.g3a" NAME "FlipFSM"
-  VERSION "01.00.0000" ICONS "${ICON}" "${SELECTED}")
+  VERSION "01.01.0000" ICONS "${ICON}" "${SELECTED}")

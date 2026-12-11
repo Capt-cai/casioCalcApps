@@ -381,3 +381,16 @@ Engineering verification passed: 108 FSM pattern sets, 221,184 stream steps,
 38 emulator screenshots, and 12 G3A package checks. The source and artifact
 hashes are stored beside the add-in. Hardware acceptance is pending.
 The next action is the [native acceptance procedure](docs/FLIPFSM-NATIVE-USER-ACCEPTANCE.zh-CN.md).
+
+## FlipFSM v1.1 — Moore engineering delivery
+
+`codex/fsm-flipin-moore` delivers the 60,128-byte
+[`FlipFSM.g3a`](releases/engineering/FlipFSM-native-v1.1/FlipFSM.g3a).
+Moore rows use reachable pairs of the remembered prefix and current output,
+with next states in the input columns and Z in a separate column. The mode
+selector and both results are in the native G3A alongside FlipIn.
+
+Engineering verification passed: 221,184 stream steps per FSM mode,
+47 emulator screenshots (all 38 existing screens pixel-identical), 12 G3A
+checks, and source/artifact checksum verification. Hardware acceptance is
+pending. Next action is the [native acceptance guide](docs/FLIPFSM-V1.1-USER-ACCEPTANCE.zh-CN.md).

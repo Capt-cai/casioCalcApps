@@ -919,3 +919,25 @@ exit. All 20 FlipIn results and the type menu match the original decoded pixels.
 The linked ELF has 30,180 bytes text, 464 bytes data and 5,888 bytes BSS.
 Logs and screenshots live under `.phase1/flipfsm-native/`. Physical USB
 installation, screen appearance and button operation await user verification.
+
+## FlipFSM v1.1 — native Moore verification
+
+Use the v1.0 host/build/emulator command forms above with the v1.1 artifact
+directory `releases/engineering/FlipFSM-native-v1.1/`. The same host executable
+now checks both modes against an independent full-history suffix oracle.
+
+ASan/UBSan passed 108 pattern sets and 221,184 stream steps per mode, graph
+reachability and uniqueness by (prefix, Z), A/Z=0, and the five-state Moore
+1111 example with the Z=1 self-loop. A 16-pattern, 16-bit fixture yielded 207
+Mealy and 211 Moore states. Label and invalid-input checks passed.
+
+Pinned Linux ARM64 fxSDK build and all 12 G3A checks passed. Production
+emulator replay generated 47 checked images including mode selection with
+arrows and EXE, Moore 1111 and 1001/1111, pagination, single-bit recognition
+with both A and B using an empty suffix, and returning to the menu. All 38
+v1.0 reference images remained pixel-identical, including the 20 FlipIn
+results. Target ELF text/data/BSS sizes were 30,988/464/8,784 bytes. The
+compiler's static stack entries report 1,016 bytes for the Moore conversion
+and 432 bytes for the shared editor frame; device peak stack is unmeasured.
+Logs and screenshot evidence remain under `.phase1/flipfsm-native/`.
+Physical USB installation, screen appearance and key operation remain pending.

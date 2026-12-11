@@ -27,32 +27,65 @@ static void frame(const char *title, const char *footer)
     dtext(12, 205, C_WHITE, footer);
 }
 
-static void results(const fsm_model *model)
+static int choose_tool(const char *title, const char *first, const char *second,
+    bool selected, const char *footer)
+{
+    for(;;) {
+        frame(title, footer);
+        int y = selected ? 105 : 64;
+        drect(12, y - 5, 383, y + 21, GOLD);
+        dtext(20, 64, NAVY, first);
+        dtext(20, 105, NAVY, second);
+        dupdate();
+
+        int key = getkey().key;
+        if(key == KEY_EXIT) return -1;
+        if(key == KEY_1) return 0;
+        if(key == KEY_2) return 1;
+        if(key == KEY_EXE) return selected;
+        if(key == KEY_UP || key == KEY_DOWN) selected = !selected;
+    }
+}
+
+static void results(const fsm_model *model, const fsm_moore_model *moore)
 {
     unsigned page = 0;
-    unsigned pages = (model->count + PAGE_ROWS - 1) / PAGE_ROWS;
+    unsigned count = moore ? moore->count : model->count;
+    unsigned pages = (count + PAGE_ROWS - 1) / PAGE_ROWS;
+    int right = moore ? 288 : 318;
     for(;;) {
-        frame("Mealy FSM  /  Overlap", "LEFT/RIGHT Page     EXIT Menu");
+        frame(moore ? "Moore FSM  /  Overlap" : "Mealy FSM  /  Overlap",
+            "LEFT/RIGHT Page     EXIT Menu");
         dprint(268, 8, C_WHITE, "Page %u/%u", page + 1, pages);
         dtext(12, 37, NAVY, "State  Prefix");
         dtext(230, 37, NAVY, "w=0");
-        dtext(318, 37, NAVY, "w=1");
+        dtext(right, 37, NAVY, "w=1");
+        if(moore) dtext(352, 37, NAVY, "Z");
         for(unsigned row = 0; row < PAGE_ROWS; row++) {
             unsigned i = page * PAGE_ROWS + row;
-            if(i >= model->count) break;
-            fsm_state const *s = &model->states[i];
+            if(i >= count) break;
+            fsm_moore_state const *m = moore ? &moore->states[i] : NULL;
+            fsm_state const *s = &model->states[m ? m->prefix_index : i];
             char name[3], zero[3], one[3];
             fsm_name(i, name);
-            fsm_name(s->edge[0].next, zero);
-            fsm_name(s->edge[1].next, one);
+            fsm_name(m ? m->next[0] : s->edge[0].next, zero);
+            fsm_name(m ? m->next[1] : s->edge[1].next, one);
             int y = 55 + 18 * (int)row;
             if(row % 2 == 0) drect(8, y - 2, 386, y + 14, C_RGB(28, 29, 28));
             dtext(12, y, NAVY, name);
-            dtext(67, y, NAVY, i == 0 ? "Empty" : s->prefix);
-            dprint(230, y, s->edge[0].z ? GREEN : NAVY, "%s/%u", zero, (unsigned)s->edge[0].z);
-            dprint(318, y, s->edge[1].z ? GREEN : NAVY, "%s/%u", one, (unsigned)s->edge[1].z);
+            dtext(67, y, NAVY, s->prefix[0] ? s->prefix : "Empty");
+            if(m) {
+                dtext(230, y, NAVY, zero);
+                dtext(right, y, NAVY, one);
+                dprint(352, y, m->z ? GREEN : NAVY, "%u", (unsigned)m->z);
+            }
+            else {
+                dprint(230, y, s->edge[0].z ? GREEN : NAVY, "%s/%u", zero, (unsigned)s->edge[0].z);
+                dprint(right, y, s->edge[1].z ? GREEN : NAVY, "%s/%u", one, (unsigned)s->edge[1].z);
+            }
         }
-        dtext(12, 181, GREEN, "Initial: A     Cells: Next state / Z");
+        dtext(12, 181, GREEN, moore ? "Initial: A     Z = output of this state"
+            : "Initial: A     Cells: Next state / Z");
         dupdate();
         int key = getkey().key;
         if(key == KEY_EXIT) return;
@@ -61,9 +94,10 @@ static void results(const fsm_model *model)
     }
 }
 
-static void pattern_tool(void)
+static void pattern_tool(bool use_moore)
 {
     static fsm_model model;
+    static fsm_moore_model moore;
     char entries[FSM_MAX_PATTERNS][FSM_MAX_BITS + 1] = {{0}};
     const char *patterns[FSM_MAX_PATTERNS];
     char count_text[3] = "";
@@ -75,7 +109,7 @@ static void pattern_tool(void)
         bool count_field = field < 0;
         char *entry = count_field ? count_text : entries[field];
         size_t length = strlen(entry);
-        frame("FSM Pattern Detection",
+        frame(use_moore ? "Moore Pattern Detection" : "FSM Pattern Detection",
             count_field ? "0-9 Enter     DEL Erase     EXE Next     EXIT Menu"
                         : "0/1 Enter     DEL Erase     EXE Next     EXIT Back");
         if(count_field) dtext(12, 48, NAVY, "Number of patterns (1-16)");
@@ -111,7 +145,10 @@ static void pattern_tool(void)
             error = "";
             if(field == (int)count) {
                 for(unsigned i = 0; i < count; i++) patterns[i] = entries[i];
-                if(fsm_build(&model, patterns, count)) results(&model);
+                if(fsm_build(&model, patterns, count)) {
+                    if(use_moore) fsm_to_moore(&model, &moore);
+                    results(&model, use_moore ? &moore : NULL);
+                }
                 return;
             }
         }
@@ -137,23 +174,15 @@ int main(void)
 {
     bool flip = false;
     for(;;) {
-        frame("FlipFSM", "1/2 or UP/DOWN + EXE     EXIT Close");
-        int y = flip ? 105 : 64;
-        drect(12, y - 5, 383, y + 21, GOLD);
-        dtext(20, 64, NAVY, "1   FSM Pattern Detection");
-        dtext(20, 105, NAVY, "2   FlipIn");
-        dupdate();
-
-        int key = getkey().key;
-        if(key == KEY_EXIT) return 0;
-        if(key == KEY_UP || key == KEY_DOWN) flip = !flip;
-        else if(key == KEY_2 || (key == KEY_EXE && flip)) {
-            flip = true;
-            flipin_run();
-        }
-        else if(key == KEY_1 || key == KEY_EXE) {
-            flip = false;
-            pattern_tool();
+        int tool = choose_tool("FlipFSM", "1   FSM Pattern Detection", "2   FlipIn",
+            flip, "1/2 or UP/DOWN + EXE     EXIT Close");
+        if(tool < 0) return 0;
+        flip = tool == 1;
+        if(flip) flipin_run();
+        else {
+            int mode = choose_tool("FSM Pattern Detection", "1   Mealy", "2   Moore",
+                false, "1/2 or UP/DOWN + EXE     EXIT Menu");
+            if(mode >= 0) pattern_tool(mode == 1);
         }
     }
 }

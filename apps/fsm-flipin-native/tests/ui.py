@@ -14,10 +14,14 @@ work.mkdir(parents=True, exist_ok=True)
 out = Path(tempfile.mkdtemp(dir=work, prefix="ui."))
 print(out, flush=True)
 actions = """
-@home 1 0 EXE @bad-count DEL 2 EXE EXE @empty
+@home 1 @mode 1 0 EXE @bad-count DEL 2 EXE EXE @empty
 2 @bad-bit 1 0 0 1 EXE @second EXIT @retained EXE 1 1 1 1 EXE @sample EXIT @back
-1 1 EXE 0101010101010101 0 @full EXE @long-first LEFT @first-edge
+1 1 1 EXE 0101010101010101 0 @full EXE @long-first LEFT @first-edge
 RIGHT @long-second RIGHT @long-third RIGHT @last-edge LEFT @long-second-back EXIT
+1 DOWN EXE @moore-entry 1 EXE 1111 EXE @moore-single EXIT
+1 2 2 EXE 1001 EXE 1111 EXE @moore-first RIGHT @moore-second
+RIGHT @moore-last LEFT @moore-back EXIT
+1 2 1 EXE 0 EXE @moore-empty EXIT
 2 @types
 """
 for kind in range(1, 6):
@@ -25,7 +29,7 @@ for kind in range(1, 6):
     for step in range(1, 5):
         actions += f" {step} @result-{kind}-{step} EXIT"
     actions += " EXIT"
-actions += " EXIT @flip-home 1 EXIT @cancel EXIT"
+actions += " EXIT @flip-home 1 2 EXIT @cancel 1 EXIT @cancel-mode EXIT"
 lines = ["wait 500"]
 shots = []
 for token in actions.split():
@@ -55,7 +59,8 @@ for name in shots:
         hashes[name] = hashlib.sha256(image.convert("RGB").tobytes()).hexdigest()
 
 for a, b in (
-    ("home", "back"), ("home", "cancel"), ("long-first", "first-edge"),
+    ("home", "back"), ("home", "cancel"), ("home", "cancel-mode"),
+    ("long-first", "first-edge"), ("moore-first", "moore-back"), ("moore-second", "moore-last"),
     ("long-third", "last-edge"), ("long-second", "long-second-back"),
 ):
     assert hashes[a] == hashes[b], (a, b)

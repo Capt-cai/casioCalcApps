@@ -442,3 +442,14 @@ sample, overlap, input limits, native navigation, and unchanged FlipIn results.
 
 Engineering verification passed. Physical user acceptance is pending. No successor
 is approved. See the [native Chinese acceptance guide](docs/FLIPFSM-NATIVE-USER-ACCEPTANCE.zh-CN.md).
+
+## FlipFSM v1.1 — native Moore pattern detection
+
+The user authorized an overlapping Moore solver in the native FlipFSM G3A
+alongside the existing Mealy and FlipIn tools. Both FSM modes keep the same
+binary entry flow. Gates cover the new mode selector, initial A/Z=0, fixed
+outputs on reachable Moore states, overlap and multiple patterns, pagination,
+and regression against the Mealy and FlipIn screens.
+
+Engineering verification passed. Physical user acceptance is pending. No successor
+is approved. See the [Chinese acceptance guide](docs/FLIPFSM-V1.1-USER-ACCEPTANCE.zh-CN.md).

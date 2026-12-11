@@ -2,6 +2,7 @@
 #include <string.h>
 
 _Static_assert(FSM_MAX_STATES <= UINT8_MAX + 1u, "Edge index must fit in uint8_t");
+_Static_assert(FSM_MAX_MOORE_STATES <= 26u + 26u * 26u, "Names must fit in two letters");
 
 static int find_prefix(const fsm_model *model, const char *prefix)
 {
@@ -63,6 +64,30 @@ bool fsm_build(fsm_model *model, const char *const patterns[], unsigned count)
         }
     }
     return true;
+}
+
+void fsm_to_moore(const fsm_model *mealy, fsm_moore_model *moore)
+{
+    /* Map each reachable (prefix, output) pair to its state index plus one. */
+    uint16_t indexes[FSM_MAX_STATES][2] = {{1, 0}};
+    moore->count = 1;
+    moore->states[0] = (fsm_moore_state){0};
+
+    /* Discover states from the initial state, following input 0 before 1. */
+    for(unsigned i = 0; i < moore->count; i++) {
+        fsm_moore_state *state = &moore->states[i];
+        for(unsigned bit = 0; bit < 2; bit++) {
+            fsm_edge edge = mealy->states[state->prefix_index].edge[bit];
+            uint16_t *index = &indexes[edge.next][edge.z];
+            if(!*index) {
+                moore->states[moore->count++] = (fsm_moore_state){
+                    .prefix_index = edge.next, .z = edge.z,
+                };
+                *index = (uint16_t)moore->count;
+            }
+            state->next[bit] = (uint16_t)(*index - 1);
+        }
+    }
 }
 
 void fsm_name(unsigned state, char name[3])
