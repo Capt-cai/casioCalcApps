@@ -1,0 +1,11 @@
+34095cf5543261893ce009ed0546b86353361a252ac41a452cc702ce30ab73ea  apps/fsm-flipin-native/CMakeLists.txt
+eca1f63cb4d24f1a82b782c7759abb5580c233e07c32849750eb89c25160de12  apps/fsm-flipin-native/src/fsm.c
+b4d60cb6808d501fd4f59762cda08354101c64dc3f6ff7d977a3640a60586845  apps/fsm-flipin-native/src/main.c
+0b9f7a2d0c4a3e3f000c77d17fac3ad31a14a89f01427e36f4dd12615ca1cbc0  apps/fsm-flipin-native/src/fsm.h
+a59124dce748a9d8b19087f4cbb3526e12c1327916aa48af14bbd07ec54f3478  apps/flip-input/icons.py
+de6db71a148799354914d58be8204927f0ae8188b4a3e4b87c43a6ecdf5f5da2  apps/flip-input/src/main.c
+b05da99a0870a1fd5966d13963344264bf2933a1a9f0a7839f97167f0402c27b  apps/flip-input/src/solver.c
+4f3fddd53897a8c5add5e0048d104a0575836e233f5586344948edf4bf4f00d0  apps/flip-input/src/solver.h
+09d5c40219e0f169b46cb5fcaa9d2adf4d8ac291bbe284aa7e581d2c69737f07  apps/ecen21/src/flipflop.c
+1e052005cf1335a790756fe423a06fbe63e6db67898fbd085a49a699e54ebc77  apps/ecen21/src/flipflop.h
+61a105c30d4f5d5ee63d166d4cb55eea4a8e4f519604ff959fef945ee0155e9c  apps/fsm-flipin-native/build.sh

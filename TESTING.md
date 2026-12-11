@@ -888,3 +888,34 @@ File compatibility checks cover ASCII, space indentation, editor size and the
 [Casio fx-CG50 Python manual](https://www.casio.com/content/dam/casio/global/support/manuals/calculators/pdf/004-en/f/fx-CG50_Soft_v360_EN.pdf#page=560).
 The Unix interpreter exercises the language and input sequence. Casio Shell
 display, physical EXE behavior, and USB installation await user verification.
+
+## FlipFSM v1.0 — native add-in verification
+
+Run from the repository root:
+
+```sh
+clang -std=c11 -g -Wall -Wextra -Werror -fsanitize=address,undefined \
+  -Iapps/fsm-flipin-native/src apps/fsm-flipin-native/src/fsm.c \
+  apps/fsm-flipin-native/tests/check.c -o /tmp/flipfsm-native-check
+/tmp/flipfsm-native-check
+bash apps/fsm-flipin-native/build.sh
+python3 apps/fsm-flipin-native/tests/ui.py /path/to/emucasiocalc \
+  releases/engineering/FlipFSM-native-v1/FlipFSM.g3a
+shasum -a 256 -c releases/engineering/FlipFSM-native-v1/sources.sha256
+(cd releases/engineering/FlipFSM-native-v1 && shasum -a 256 -c SHA256SUMS)
+```
+
+Host ASan/UBSan assertions passed for the exact example rows, 221,184
+stream steps across 108 pattern sets, a 207-state fixture with 16 patterns
+of 16 bits, label boundaries, and invalid arguments. The original FlipIn
+host check passed all 20 transitions and 64 binary input assignments.
+
+The pinned Linux ARM64 fxSDK build completed without compiler warnings.
+All 12 G3A package checks passed. The production emulator (revision
+`63e325708e9eea53eb4769b9c057082614ebd919`) produced 38 checked screenshots
+covering invalid count, empty/invalid pattern, retaining edits when backing up,
+the exact example, the length limit, three result pages, return to menu and OS
+exit. All 20 FlipIn results and the type menu match the original decoded pixels.
+The linked ELF has 30,180 bytes text, 464 bytes data and 5,888 bytes BSS.
+Logs and screenshots live under `.phase1/flipfsm-native/`. Physical USB
+installation, screen appearance and button operation await user verification.

@@ -431,3 +431,14 @@ script with a two-tool menu. It does not start M9.
 Engineering verification passed on host CPython and upstream MicroPython
 1.9.4. Physical user acceptance is pending. No successor is approved. See
 the [Chinese user acceptance guide](docs/FLIPFSM-USER-ACCEPTANCE.zh-CN.md).
+
+## FlipFSM v1.0 — native add-in delivery
+
+The user corrected the implementation direction to the original native add-in
+approach. The authorized combined FSM and FlipIn workflow now ships as one
+fx-CG50 G3A package with the original FlipIn screen flow and a native binary
+pattern editor and paginated state/transition table. Gates cover the specified
+sample, overlap, input limits, native navigation, and unchanged FlipIn results.
+
+Engineering verification passed. Physical user acceptance is pending. No successor
+is approved. See the [native Chinese acceptance guide](docs/FLIPFSM-NATIVE-USER-ACCEPTANCE.zh-CN.md).

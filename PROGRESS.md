@@ -368,3 +368,16 @@ MicroPython 1.9.4. The published file's SHA-256 is recorded in
 [`SHA256SUMS`](releases/engineering/FlipFSM-v1/SHA256SUMS).
 The Casio Python Shell and physical user acceptance remain pending. The next
 action is [the fx-CG50 acceptance procedure](docs/FLIPFSM-USER-ACCEPTANCE.zh-CN.md).
+
+## FlipFSM v1.0 — native engineering delivery
+
+`codex/fsm-flipin-native` delivers the 59,320-byte
+[`FlipFSM.g3a`](releases/engineering/FlipFSM-native-v1/FlipFSM.g3a).
+Each FSM page combines up to seven prefixes and transition rows, with A as
+initial state. The original FlipIn C UI and solver are linked directly.
+
+Engineering verification passed: 108 FSM pattern sets, 221,184 stream steps,
+207 states in the maximum-length/count fixture, 20 FlipIn transitions,
+38 emulator screenshots, and 12 G3A package checks. The source and artifact
+hashes are stored beside the add-in. Hardware acceptance is pending.
+The next action is the [native acceptance procedure](docs/FLIPFSM-NATIVE-USER-ACCEPTANCE.zh-CN.md).
