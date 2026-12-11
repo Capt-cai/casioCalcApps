@@ -418,3 +418,16 @@ authorization.
 
 Engineering verification passed. Physical user acceptance is pending. No successor
 is approved. See the [FlipIn user acceptance guide](docs/FLIPIN-USER-ACCEPTANCE.zh-CN.md).
+
+## FlipFSM v1.0 — combined calculator Python script
+
+The user authorized a single fx-CG50 Python program containing overlapping
+Mealy pattern detection and the existing single-flip-flop functionality.
+Acceptance gates cover the provided 1001/1111 example, overlapping matches
+and longest-suffix transitions, input validation, paginated state assignments
+and transition rows, and all 20 FlipIn cases. The scope is a standalone Python
+script with a two-tool menu. It does not start M9.
+
+Engineering verification passed on host CPython and upstream MicroPython
+1.9.4. Physical user acceptance is pending. No successor is approved. See
+the [Chinese user acceptance guide](docs/FLIPFSM-USER-ACCEPTANCE.zh-CN.md).

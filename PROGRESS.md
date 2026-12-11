@@ -352,3 +352,19 @@ Engineering verification passed (20 transitions, 64 input assignments,
 Its build-input and artifact checksums are stored beside it. User hardware
 acceptance is pending. Next action is testing on an fx-CG50 using the
 [Chinese acceptance guide](docs/FLIPIN-USER-ACCEPTANCE.zh-CN.md).
+
+## FlipFSM v1.0 — Python engineering delivery
+
+`codex/fsm-flipin-python` delivers
+[`flipfsm.py`](apps/fsm-flipin/flipfsm.py) as the source and installable artifact.
+The menu combines the original five FlipIn choices with an overlapping Mealy
+FSM generator. The generator accepts up to 16 patterns of 16 bits each, preserves
+leading zeros, omits duplicates, and renders six state definitions or transition
+rows per page. State labels extend past Z.
+
+Host checks covered 108 FSM cases, 221,184 stream steps and all 20 FlipIn
+transitions. Interactive transcripts passed on CPython and upstream
+MicroPython 1.9.4. The published file's SHA-256 is recorded in
+[`SHA256SUMS`](releases/engineering/FlipFSM-v1/SHA256SUMS).
+The Casio Python Shell and physical user acceptance remain pending. The next
+action is [the fx-CG50 acceptance procedure](docs/FLIPFSM-USER-ACCEPTANCE.zh-CN.md).

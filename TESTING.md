@@ -853,3 +853,38 @@ USB installation and calculator hardware execution await user verification.
 Build logs, emulator screenshots, and generated artifacts are under
 `.phase1/flip-input/`; the user artifact and manifests are mirrored under
 `releases/engineering/FlipIn-v1/`.
+
+## FlipFSM v1.0 — Python compatibility and behavior
+
+From the repository root:
+
+```sh
+python3 apps/fsm-flipin/tests/check.py
+python3 apps/fsm-flipin/tests/check.py /path/to/micropython
+shasum -a 256 -c releases/engineering/FlipFSM-v1/SHA256SUMS
+```
+
+The independent host oracle checked 108 pattern sets across all eight-bit
+streams, totaling 221,184 transition/output checks against the full input
+history. Cases cover single-bit detection, duplicate patterns, patterns that
+are prefixes of longer patterns, simultaneous matches and overlapping matches.
+A separate 16-pattern, 16-bit fixture exercises state names past Z and all
+output pages. The 20 FlipIn cases were checked against 64 drive assignments
+including both SR polarities and their forbidden combinations.
+
+The prompt replay imported the delivered script, matched the exact state
+assignments and transition cells for 1001/1111, and exercised retries,
+cancellation at pattern count, a second FSM, both page transitions, repeated
+FlipIn queries, lower-active SR and quit. It passed with host CPython and
+upstream MicroPython 1.9.4 Unix port (Git commit
+`421b84af9968e582f324899934f52b3df60381ee`) built from a clean Git archive in
+the cached Linux ARM64 container. Unix build options: `PYTHON=python3`,
+`MICROPY_PY_BTREE=0`, `MICROPY_PY_USSL=0`, `MICROPY_PY_FFI=0`,
+`MICROPY_PY_JNI=0`, `CFLAGS_EXTRA=-Wno-error`, with the default readline
+enabled. Evidence lives in `.phase1/flipfsm/`.
+
+File compatibility checks cover ASCII, space indentation, editor size and the
+16-character prompt limit in the
+[Casio fx-CG50 Python manual](https://www.casio.com/content/dam/casio/global/support/manuals/calculators/pdf/004-en/f/fx-CG50_Soft_v360_EN.pdf#page=560).
+The Unix interpreter exercises the language and input sequence. Casio Shell
+display, physical EXE behavior, and USB installation await user verification.
